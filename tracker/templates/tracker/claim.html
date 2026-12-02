@@ -1,0 +1,124 @@
+
+<!doctype html>
+{% load static %}
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Create Report</title>
+    <link rel="stylesheet" href="{% static 'tracker/style.css' %}">
+</head>
+
+<body>
+
+<header class="site-header">
+
+    <a class="brand" href="{% url 'home' %}">
+        <span class="brand-mark">T</span>Track<span class="teal">Sure</span>
+    </a>
+
+    <nav aria-label="Main navigation">
+
+        <a href="{% url 'home' %}"
+           class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}">
+            Overview
+        </a>
+
+        <a href="{% url 'report' %}"
+           class="{% if request.resolver_match.url_name == 'report' %}active{% endif %}">
+            Shipment Status
+        </a>
+
+        <a href="{% url 'claim' %}"
+           class="{% if request.resolver_match.url_name == 'claim' %}active{% endif %}">
+            Report Missing Shipment
+        </a>
+
+        {% if request.user.userprofile.admin_level == "super_admin" or request.user.userprofile.admin_level == "regional_admin" or request.user.userprofile.admin_level == "hub_admin" %}
+
+            <a href="{% url 'shipment_list' %}"
+               class="{% if request.resolver_match.url_name == 'shipment_list' %}active{% endif %}">
+                View All Reports
+            </a>
+
+        {% else %}
+
+            <a href="{% url 'my_reports' %}"
+               class="{% if request.resolver_match.url_name == 'my_reports' %}active{% endif %}">
+                My Reported Shipments
+            </a>
+
+        {% endif %}
+
+        <a href="{% url 'profile' %}"
+           class="{% if request.resolver_match.url_name == 'profile' %}active{% endif %}">
+            My Profile
+        </a>
+
+        {% if request.user.userprofile.admin_level == "super_admin" %}
+
+            <a href="{% url 'user_list' %}"
+               class="{% if request.resolver_match.url_name == 'user_list' or request.resolver_match.url_name == 'user_detail' %}active{% endif %}">
+                User Management
+            </a>
+
+        {% endif %}
+
+    </nav>
+
+    <div class="header-account">
+
+        {% if request.user.userprofile.profile_image %}
+
+            <img
+                src="{{ request.user.userprofile.profile_image.url }}"
+                alt="{{ request.user.username }} profile photo"
+                class="header-profile-image"
+                style="width: 38px !important; height: 38px !important; min-width: 38px !important; max-width: 38px !important; object-fit: cover !important; border-radius: 50% !important; display: block !important; flex-shrink: 0 !important;"
+            >
+
+        {% else %}
+
+            <span class="header-profile-fallback">
+                {{ request.user.username|first|upper }}
+            </span>
+
+        {% endif %}
+
+        <span class="user-greeting">
+            Hi, {{ request.user.username }}
+        </span>
+
+        <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button class="header-link logout-link" type="submit">
+                Logout
+            </button>
+        </form>
+
+    </div>
+
+</header>
+
+<main class="panel" style="max-width:900px;margin:40px auto;padding:30px">
+
+    <h1>Create Missing Shipment Report</h1>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button class="btn primary" type="submit">
+            Save report
+        </button>
+    </form>
+
+    <p>
+        <a href="{% url 'shipment_list' %}">View all reports</a>
+    </p>
+
+</main>
+
+</body>
+</html>

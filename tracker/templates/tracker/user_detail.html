@@ -1,0 +1,275 @@
+
+<!doctype html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>User Details | TrackSure</title>
+
+    <link rel="stylesheet"
+          href="{% static 'tracker/style.css' %}">
+
+    <!-- Profile Photo Styling -->
+    <style>
+        .header-account {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header-profile-image,
+        .header-profile-fallback {
+            width: 44px;
+            height: 44px;
+            min-width: 44px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #05AD98;
+        }
+
+        .header-profile-fallback {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #05AD98;
+            color: white;
+            font-weight: 700;
+            font-size: 19px;
+        }
+
+        .user-greeting {
+            white-space: nowrap;
+        }
+
+        .detail-profile-header {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            margin-top: 25px;
+            margin-bottom: 25px;
+        }
+
+        .detail-profile-image,
+        .detail-profile-fallback {
+            width: 115px;
+            height: 115px;
+            min-width: 115px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #05AD98;
+        }
+
+        .detail-profile-fallback {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #05AD98;
+            color: white;
+            font-size: 45px;
+            font-weight: 700;
+        }
+
+        .detail-profile-header h1 {
+            margin: 0;
+        }
+
+        @media (max-width: 600px) {
+            .header-profile-image,
+            .header-profile-fallback {
+                width: 36px;
+                height: 36px;
+                min-width: 36px;
+            }
+
+            .detail-profile-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="site-header">
+
+    <a class="brand" href="{% url 'home' %}">
+        <span class="brand-mark">T</span>Track<span class="teal">Sure</span>
+    </a>
+
+    <nav aria-label="Main navigation">
+
+        <a href="{% url 'home' %}"
+           class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}">
+            Overview
+        </a>
+
+        <a href="{% url 'report' %}"
+           class="{% if request.resolver_match.url_name == 'report' %}active{% endif %}">
+            Shipment Status
+        </a>
+
+        <a href="{% url 'claim' %}"
+           class="{% if request.resolver_match.url_name == 'claim' %}active{% endif %}">
+            Report Missing Shipment
+        </a>
+
+        {% if role == "Admin" or role == "Staff" %}
+
+            <a href="{% url 'shipment_list' %}"
+               class="{% if request.resolver_match.url_name == 'shipment_list' %}active{% endif %}">
+                View All Reports
+            </a>
+
+        {% else %}
+
+            <a href="{% url 'my_reports' %}"
+               class="{% if request.resolver_match.url_name == 'my_reports' %}active{% endif %}">
+                My Reported Shipments
+            </a>
+
+        {% endif %}
+
+        <a href="{% url 'profile' %}"
+           class="{% if request.resolver_match.url_name == 'profile' %}active{% endif %}">
+            My Profile
+        </a>
+
+        {% if role == "Admin" %}
+
+            <a href="{% url 'user_list' %}"
+               class="{% if request.resolver_match.url_name == 'user_list' or request.resolver_match.url_name == 'user_detail' %}active{% endif %}">
+                User Management
+            </a>
+
+        {% endif %}
+
+    </nav>
+
+    <div class="header-account">
+
+        {% if request.user.userprofile.profile_image %}
+    <img
+        src="{{ request.user.userprofile.profile_image.url }}"
+        alt="{{ request.user.username }} profile photo"
+        class="header-profile-image"
+        style="width: 38px !important; height: 38px !important; min-width: 38px !important; max-width: 38px !important; object-fit: cover !important; border-radius: 50% !important; display: block !important; flex-shrink: 0 !important;"
+    >
+{% else %}
+            <span class="header-profile-fallback">
+                {{ request.user.username|first|upper }}
+            </span>
+        {% endif %}
+
+        <span class="user-greeting">
+            Hi, {{ request.user.username }}
+        </span>
+
+        <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button class="header-link logout-link" type="submit">
+                Logout
+            </button>
+        </form>
+
+    </div>
+
+</header>
+
+<main style="max-width:900px;margin:50px auto;padding:20px;">
+
+    <p class="eyebrow">ADMINISTRATION / USER DETAILS</p>
+
+    <!-- Selected User Profile Photo and Username -->
+    <div class="detail-profile-header">
+
+        {% if user_profile.profile_image %}
+            <img
+                src="{{ user_profile.profile_image.url }}"
+                alt="{{ selected_user.username }} profile photo"
+                class="detail-profile-image"
+            >
+        {% else %}
+            <span class="detail-profile-fallback">
+                {{ selected_user.username|first|upper }}
+            </span>
+        {% endif %}
+
+        <h1>{{ selected_user.username }}</h1>
+
+    </div>
+
+    <section style="
+        margin-top:30px;
+        padding:30px;
+        background:white;
+        border:1px solid #e2e8e8;
+        border-radius:12px;
+    ">
+
+        <h2>Personal Information</h2>
+
+        <p><strong>Username:</strong>
+            {{ selected_user.username }}
+        </p>
+
+        <p><strong>First Name:</strong>
+            {{ selected_user.first_name|default:"Not provided" }}
+        </p>
+
+        <p><strong>Last Name:</strong>
+            {{ selected_user.last_name|default:"Not provided" }}
+        </p>
+
+        <p><strong>Email:</strong>
+            {{ selected_user.email|default:"Not provided" }}
+        </p>
+
+        <hr>
+
+        <h2>Account Information</h2>
+
+        <p><strong>Role:</strong> {{ role }}</p>
+
+        <p><strong>Phone:</strong>
+            {{ user_profile.phone|default:"Not provided" }}
+        </p>
+
+        <p><strong>Address:</strong>
+            {{ user_profile.address|default:"Not provided" }}
+        </p>
+
+        <p><strong>Date Joined:</strong>
+            {{ selected_user.date_joined|date:"d M Y" }}
+        </p>
+
+        <p><strong>Account Status:</strong>
+            {% if selected_user.is_active %}
+                Active
+            {% else %}
+                Inactive
+            {% endif %}
+        </p>
+
+    </section>
+
+    <p style="margin-top:25px;">
+        <a href="{% url 'user_list' %}">← Back to User Management</a>
+    </p>
+
+</main>
+
+<footer class="footer">
+    <a class="brand" href="{% url 'home' %}">
+        <span class="brand-mark">T</span>
+        Track<span class="teal">Sure</span>
+    </a>
+
+    <p>Visibility for the moments that matter.</p>
+    <small>© 2026 TrackSure Logistics Demo</small>
+</footer>
+
+</body>
+</html>

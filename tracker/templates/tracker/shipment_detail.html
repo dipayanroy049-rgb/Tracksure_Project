@@ -1,0 +1,126 @@
+
+<!doctype html>
+{% load static %}
+
+<html>
+    <head>
+        <title>Report Details</title>
+        <link rel="stylesheet" href="{% static 'tracker/style.css' %}">
+    </head>
+
+    <body>
+
+        
+<header class="site-header">
+
+    <a class="brand" href="{% url 'home' %}">
+        <span class="brand-mark">T</span>Track<span class="teal">Sure</span>
+    </a>
+
+    <nav aria-label="Main navigation">
+
+        <a href="{% url 'home' %}"
+           class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}">
+            Overview
+        </a>
+
+        <a href="{% url 'report' %}"
+           class="{% if request.resolver_match.url_name == 'report' %}active{% endif %}">
+            Shipment Status
+        </a>
+
+        <a href="{% url 'claim' %}"
+           class="{% if request.resolver_match.url_name == 'claim' %}active{% endif %}">
+            Report Missing Shipment
+        </a>
+
+        {% if role == "Admin" or role == "Staff" %}
+
+            <a href="{% url 'shipment_list' %}"
+               class="{% if request.resolver_match.url_name == 'shipment_list' %}active{% endif %}">
+                View All Reports
+            </a>
+
+        {% else %}
+
+            <a href="{% url 'my_reports' %}"
+               class="{% if request.resolver_match.url_name == 'my_reports' %}active{% endif %}">
+                My Reported Shipments
+            </a>
+
+        {% endif %}
+
+        <a href="{% url 'profile' %}"
+           class="{% if request.resolver_match.url_name == 'profile' %}active{% endif %}">
+            My Profile
+        </a>
+
+        {% if role == "Admin" %}
+
+            <a href="{% url 'user_list' %}"
+               class="{% if request.resolver_match.url_name == 'user_list' or request.resolver_match.url_name == 'user_detail' %}active{% endif %}">
+                User Management
+            </a>
+
+        {% endif %}
+
+    </nav>
+
+    <div class="header-account">
+
+<div class="header-account">
+
+        {% if request.user.userprofile.profile_image %}
+    <img
+        src="{{ request.user.userprofile.profile_image.url }}"
+        alt="{{ request.user.username }} profile photo"
+        class="header-profile-image"
+        style="width: 38px !important; height: 38px !important; min-width: 38px !important; max-width: 38px !important; object-fit: cover !important; border-radius: 50% !important; display: block !important; flex-shrink: 0 !important;"
+    >
+{% else %}
+            <span class="header-profile-fallback">
+                {{ request.user.username|first|upper }}
+            </span>
+        {% endif %}
+
+        <span class="user-greeting">
+            Hi, {{ request.user.username }}
+        </span>
+
+        <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button class="header-link logout-link" type="submit">
+                Logout
+            </button>
+        </form>
+
+    </div>
+
+
+</header>
+
+
+        <main class="panel" style="max-width:800px;margin:40px auto;padding:30px">
+
+            <h1>{{ shipment.tracking_number }}</h1>
+
+            <p><b>Carrier:</b> {{ shipment.carrier }}</p>
+            <p><b>Origin:</b> {{ shipment.origin }}</p>
+            <p><b>Destination:</b> {{ shipment.destination }}</p>
+            <p><b>Last scan date:</b> {{ shipment.last_scan_date }}</p>
+            <p><b>Last location:</b> {{ shipment.last_location }}</p>
+            <p><b>Name:</b> {{ shipment.full_name }}</p>
+            <p><b>Email:</b> {{ shipment.email }}</p>
+            <p><b>Phone:</b> {{ shipment.phone }}</p>
+            <p><b>Role:</b> {{ shipment.role }}</p>
+            <p><b>Issue:</b> {{ shipment.issue }}</p>
+            <p><b>Details:</b> {{ shipment.details }}</p>
+
+            <a href="{% url 'shipment_update' shipment.pk %}">Edit</a> |
+            <a href="{% url 'shipment_delete' shipment.pk %}">Delete</a> |
+            <a href="{% url 'shipment_list' %}">Back</a>
+
+        </main>
+
+    </body>
+</html>

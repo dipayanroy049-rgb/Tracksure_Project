@@ -1,0 +1,117 @@
+
+<!doctype html>
+{% load static %}
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Create Account | TrackSure</title>
+
+    <link rel="stylesheet" href="{% static 'tracker/style.css' %}">
+</head>
+
+<body class="auth-page">
+
+    <header class="auth-header">
+
+        <a class="brand" href="{% url 'login' %}">
+            <span class="brand-mark">T</span>Track<span class="teal">Sure</span>
+        </a>
+
+        <a class="header-link" href="{% url 'login' %}">
+            Already registered? Login
+        </a>
+
+    </header>
+
+    <main class="auth-layout">
+
+        <section class="auth-intro">
+
+            <p class="eyebrow">
+                <span class="dot"></span> CREATE YOUR ACCOUNT
+            </p>
+
+            <h1>
+                One place for<br>shipment <em>clarity.</em>
+            </h1>
+
+            <p>
+                Create a TrackSure account to report missing shipments and follow the recovery process.
+            </p>
+
+            <div class="auth-points">
+                <span>✓ Customer access included</span>
+                <span>✓ Protected account</span>
+                <span>✓ Staff permissions managed securely</span>
+            </div>
+
+        </section>
+
+        <section class="auth-card">
+
+            <p class="eyebrow">GET STARTED</p>
+
+            <h2>Create account</h2>
+
+            <p class="auth-subtitle">
+                Choose a username and password.
+            </p>
+
+            <form method="post">
+
+                {% csrf_token %}
+
+                {% for field in form %}
+
+                    <label for="{{ field.id_for_label }}">
+                        {{ field.label }}
+                    </label>
+
+                    {{ field }}
+
+                    {% if field.help_text %}
+                        <small class="field-help">
+                            {{ field.help_text|safe }}
+                        </small>
+                    {% endif %}
+
+                    {% for error in field.errors %}
+                        <small class="auth-error">
+                            {{ error }}
+                        </small>
+                    {% endfor %}
+
+                {% endfor %}
+
+                {% if form.non_field_errors %}
+                    <p class="auth-error">
+                        {{ form.non_field_errors }}
+                    </p>
+                {% endif %}
+
+                <button class="btn primary auth-submit" type="submit">
+                    Create account <span>→</span>
+                </button>
+
+            </form>
+
+            <p class="auth-switch">
+                Already have an account?
+                <a href="{% url 'login' %}">Login</a>
+            </p>
+
+        </section>
+
+    </main>
+
+    <footer class="auth-footer">
+        © 2026 TrackSure Logistics Demo
+        <span>Visibility for the moments that matter.</span>
+    </footer>
+
+</body>
+</html>

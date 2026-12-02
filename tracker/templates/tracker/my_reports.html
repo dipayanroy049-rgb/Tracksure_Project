@@ -1,0 +1,173 @@
+
+<!doctype html>
+{% load static %}
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My Reported Shipments | TrackSure</title>
+    <link rel="stylesheet" href="{% static 'tracker/style.css' %}">
+</head>
+
+<body>
+
+<header class="site-header">
+
+    <a class="brand" href="{% url 'home' %}">
+        <span class="brand-mark">T</span>Track<span class="teal">Sure</span>
+    </a>
+
+    <nav aria-label="Main navigation">
+
+        <a href="{% url 'home' %}"
+           class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}">
+            Overview
+        </a>
+
+        <a href="{% url 'report' %}"
+           class="{% if request.resolver_match.url_name == 'report' %}active{% endif %}">
+            Shipment Status
+        </a>
+
+        <a href="{% url 'claim' %}"
+           class="{% if request.resolver_match.url_name == 'claim' %}active{% endif %}">
+            Report Missing Shipment
+        </a>
+
+        {% if role == "Admin" or role == "Staff" %}
+
+            <a href="{% url 'shipment_list' %}"
+               class="{% if request.resolver_match.url_name == 'shipment_list' %}active{% endif %}">
+                View All Reports
+            </a>
+
+        {% else %}
+
+            <a href="{% url 'my_reports' %}"
+               class="{% if request.resolver_match.url_name == 'my_reports' %}active{% endif %}">
+                My Reported Shipments
+            </a>
+
+        {% endif %}
+
+        <a href="{% url 'profile' %}"
+           class="{% if request.resolver_match.url_name == 'profile' %}active{% endif %}">
+            My Profile
+        </a>
+
+        {% if role == "Admin" %}
+
+            <a href="{% url 'user_list' %}"
+               class="{% if request.resolver_match.url_name == 'user_list' or request.resolver_match.url_name == 'user_detail' %}active{% endif %}">
+                User Management
+            </a>
+
+        {% endif %}
+
+    </nav>
+
+    <div class="header-account">
+
+        {% if request.user.userprofile.profile_image %}
+    <img
+        src="{{ request.user.userprofile.profile_image.url }}"
+        alt="{{ request.user.username }} profile photo"
+        class="header-profile-image"
+        style="width: 38px !important; height: 38px !important; min-width: 38px !important; max-width: 38px !important; object-fit: cover !important; border-radius: 50% !important; display: block !important; flex-shrink: 0 !important;"
+    >
+{% else %}
+            <span class="header-profile-fallback">
+                {{ request.user.username|first|upper }}
+            </span>
+        {% endif %}
+
+        <span class="user-greeting">
+            Hi, {{ request.user.username }}
+        </span>
+
+        <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button class="header-link logout-link" type="submit">
+                Logout
+            </button>
+        </form>
+
+    </div>
+
+</header>
+
+<main class="section">
+
+    <h1>My Reported Shipments</h1>
+
+    <p>
+        View and track all missing shipment reports submitted through your account.
+    </p>
+
+    <p>
+        <a class="btn primary" href="{% url 'claim' %}">
+            Report a Missing Shipment
+        </a>
+    </p>
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>Tracking No.</th>
+                <th>Name</th>
+                <th>Carrier</th>
+                <th>Destination</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for x in shipments %}
+
+                <tr>
+
+                    <td>{{ x.tracking_number }}</td>
+
+                    <td>{{ x.full_name }}</td>
+
+                    <td>{{ x.carrier }}</td>
+
+                    <td>{{ x.destination }}</td>
+
+                    <td>
+                        <a href="{% url 'shipment_detail' x.pk %}">
+                            View
+                        </a>
+                    </td>
+
+                </tr>
+
+            {% empty %}
+
+                <tr>
+                    <td colspan="5">
+                        You have not submitted any shipment reports yet.
+                    </td>
+                </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</main>
+
+{% if messages %}
+<script>
+    {% for message in messages %}
+        alert("{{ message|escapejs }}");
+    {% endfor %}
+</script>
+{% endif %}
+
+</body>
+</html>

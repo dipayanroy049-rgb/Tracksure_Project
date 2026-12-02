@@ -1,0 +1,27 @@
+
+<!doctype html>
+{% load static %}
+
+<html>
+<head>
+    <title>Update Report</title>
+    <link rel="stylesheet" href="{% static 'tracker/style.css' %}">
+</head>
+
+<body>
+
+    <main class="panel" style="max-width:900px;margin:40px auto;padding:30px">
+
+        <h1>Update {{ shipment.tracking_number }}</h1>
+
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+
+            <button class="btn primary" type="submit">Update</button>
+        </form>
+
+    </main>
+
+</body>
+</html>

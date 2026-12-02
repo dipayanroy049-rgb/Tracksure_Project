@@ -1,0 +1,613 @@
+
+<!doctype html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>My Profile | TrackSure</title>
+
+    <link rel="stylesheet" href="{% static 'tracker/style.css' %}?v=25">
+
+    <!-- Cropper.js styling -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.css"
+    >
+
+    <!-- Compact cropper layout -->
+    <style>
+        .profile-crop-editor[hidden] {
+            display: none !important;
+        }
+
+        .profile-crop-editor {
+            width: 100%;
+            margin-top: 18px;
+        }
+
+        .profile-crop-stage {
+            width: min(100%, 320px);
+            height: 320px;
+            margin: 14px 0;
+            overflow: hidden;
+            position: relative;
+            border: 1px solid #dce5e3;
+            border-radius: 12px;
+            background: #f1f4f3;
+            touch-action: none;
+        }
+
+        .profile-crop-stage img {
+            display: block;
+            max-width: 100%;
+        }
+
+        .profile-crop-stage .cropper-container {
+            width: 100% !important;
+            height: 100% !important;
+            touch-action: none;
+        }
+
+        .profile-crop-instruction {
+            max-width: 520px;
+            font-size: 13px;
+            line-height: 1.7;
+            color: #777;
+            margin: 10px 0;
+        }
+
+        .profile-crop-note {
+            max-width: 520px;
+            font-size: 12px;
+            line-height: 1.6;
+            color: #777;
+        }
+
+        #profileImagePreview,
+        #profileImagePlaceholder {
+            width: 76px;
+            height: 76px;
+            min-width: 76px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        @media (max-width: 480px) {
+            .profile-crop-stage {
+                width: 100%;
+                height: auto;
+                aspect-ratio: 1 / 1;
+            }
+        }
+    </style>
+</head>
+
+<body class="profile-page">
+
+<header class="site-header">
+
+    <a class="brand" href="{% url 'home' %}">
+        <span class="brand-mark">T</span>Track<span class="teal">Sure</span>
+    </a>
+
+    <nav aria-label="Main navigation">
+
+        <a href="{% url 'home' %}"
+           class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}">
+            Overview
+        </a>
+
+        <a href="{% url 'report' %}"
+           class="{% if request.resolver_match.url_name == 'report' %}active{% endif %}">
+            Shipment Status
+        </a>
+
+        <a href="{% url 'claim' %}"
+           class="{% if request.resolver_match.url_name == 'claim' %}active{% endif %}">
+            Report Missing Shipment
+        </a>
+
+        {% if role == "Admin" or role == "Staff" %}
+            <a href="{% url 'shipment_list' %}"
+               class="{% if request.resolver_match.url_name == 'shipment_list' %}active{% endif %}">
+                View All Reports
+            </a>
+        {% else %}
+            <a href="{% url 'my_reports' %}"
+               class="{% if request.resolver_match.url_name == 'my_reports' %}active{% endif %}">
+                My Reported Shipments
+            </a>
+        {% endif %}
+
+        <a href="{% url 'profile' %}"
+           class="{% if request.resolver_match.url_name == 'profile' %}active{% endif %}">
+            My Profile
+        </a>
+
+        {% if role == "Admin" %}
+            <a href="{% url 'user_list' %}"
+               class="{% if request.resolver_match.url_name == 'user_list' or request.resolver_match.url_name == 'user_detail' %}active{% endif %}">
+                User Management
+            </a>
+        {% endif %}
+
+    </nav>
+
+    <div class="header-account">
+
+        {% if request.user.userprofile.profile_image %}
+    <img
+        src="{{ request.user.userprofile.profile_image.url }}"
+        alt="{{ request.user.username }} profile photo"
+        class="header-profile-image"
+        style="width: 38px !important; height: 38px !important; min-width: 38px !important; max-width: 38px !important; object-fit: cover !important; border-radius: 50% !important; display: block !important; flex-shrink: 0 !important;"
+    >
+{% else %}
+            <span class="header-profile-fallback">
+                {{ request.user.username|first|upper }}
+            </span>
+        {% endif %}
+
+        <span class="user-greeting">
+            Hi, {{ request.user.username }}
+        </span>
+
+        <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button class="header-link logout-link" type="submit">
+                Logout
+            </button>
+        </form>
+
+    </div>
+
+</header>
+
+
+<main class="profile-container">
+
+    <div class="profile-heading">
+        <p class="eyebrow">ACCOUNT INFORMATION</p>
+        <h1>My Profile</h1>
+        <p>Manage your personal information and TrackSure account details.</p>
+    </div>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="profile-message">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <section class="profile-card">
+
+        <form method="POST" enctype="multipart/form-data" id="profileForm">
+            {% csrf_token %}
+
+            <!-- PROFILE PHOTO -->
+            <div class="profile-picture-section">
+
+                <div class="profile-avatar-wrapper">
+
+                    {% if user_profile.profile_image %}
+                        <img
+                            src="{{ user_profile.profile_image.url }}"
+                            alt="Profile Picture"
+                            class="profile-avatar"
+                            id="profileImagePreview"
+                        >
+                    {% else %}
+                        <div
+                            class="profile-avatar profile-avatar-placeholder"
+                            id="profileImagePlaceholder"
+                        >
+                            {{ profile_user.first_name|default:profile_user.username|slice:":1"|upper }}
+                        </div>
+
+                        <img
+                            src=""
+                            alt="Profile Picture Preview"
+                            class="profile-avatar"
+                            id="profileImagePreview"
+                            style="display:none;"
+                        >
+                    {% endif %}
+
+                </div>
+
+                <div class="profile-picture-info">
+
+                    <span class="profile-section-label">PROFILE PHOTO</span>
+                    <h2>Personalise your account</h2>
+
+                    <p>
+                        Choose a photo and adjust its position to fit your
+                        TrackSure profile picture.
+                    </p>
+
+                    <div class="profile-upload-control">
+                        {{ profile_form.profile_image }}
+                    </div>
+
+                    {% if profile_form.profile_image.errors %}
+                        <div class="profile-errors">
+                            {{ profile_form.profile_image.errors }}
+                        </div>
+                    {% endif %}
+
+                    <small class="profile-hint">
+                        JPG, JPEG, PNG or WebP. Maximum size: 5 MB.
+                    </small>
+
+                    {% if user_profile.profile_image %}
+                        <div class="profile-remove-control">
+                            {{ profile_form.remove_profile_image }}
+                            <label for="{{ profile_form.remove_profile_image.id_for_label }}">
+                                Remove current profile picture
+                            </label>
+                        </div>
+                    {% endif %}
+
+                    {% if profile_form.remove_profile_image.errors %}
+                        <div class="profile-errors">
+                            {{ profile_form.remove_profile_image.errors }}
+                        </div>
+                    {% endif %}
+
+                </div>
+            </div>
+
+
+            <!-- IMAGE CROP EDITOR -->
+            <div class="profile-crop-editor" id="cropEditor" hidden>
+
+                <div class="profile-section-heading">
+                    <div>
+                        <span class="profile-section-label">IMAGE ADJUSTMENT</span>
+                        <h2>Position your profile picture</h2>
+                    </div>
+                </div>
+
+                <p class="profile-crop-instruction">
+                    <strong>Mouse:</strong> Click and drag the image to reposition it.
+                    Scroll your mouse wheel to zoom.
+
+                    <br>
+
+                    <strong>Touchscreen:</strong> Drag with one finger to reposition.
+                    Pinch with two fingers to zoom.
+                </p>
+
+                <div class="profile-crop-stage">
+                    <img
+                        id="cropImage"
+                        src=""
+                        alt="Image to crop"
+                    >
+                </div>
+
+                <p class="profile-crop-note">
+                    The square area is what will be saved. Your circular
+                    profile preview updates automatically as you adjust the image.
+                </p>
+
+            </div>
+
+
+            <hr class="profile-divider">
+
+
+            <!-- PERSONAL INFORMATION -->
+            <div class="profile-section-heading">
+                <div>
+                    <span class="profile-section-label">PERSONAL DETAILS</span>
+                    <h2>Personal Information</h2>
+                </div>
+            </div>
+
+            <div class="profile-fields-grid">
+
+                <div class="profile-field">
+                    <label>Username</label>
+                    <div class="profile-readonly">
+                        {{ profile_user.username }}
+                    </div>
+                </div>
+
+                <div class="profile-field">
+                    {{ user_form.first_name.label_tag }}
+                    {{ user_form.first_name }}
+                    {{ user_form.first_name.errors }}
+                </div>
+
+                <div class="profile-field">
+                    {{ user_form.last_name.label_tag }}
+                    {{ user_form.last_name }}
+                    {{ user_form.last_name.errors }}
+                </div>
+
+                <div class="profile-field">
+                    {{ user_form.email.label_tag }}
+                    {{ user_form.email }}
+                    {{ user_form.email.errors }}
+                </div>
+
+            </div>
+
+
+            <hr class="profile-divider">
+
+
+            <!-- TRACKSURE ACCOUNT -->
+            <div class="profile-section-heading">
+                <div>
+                    <span class="profile-section-label">ACCOUNT DETAILS</span>
+                    <h2>TrackSure Account</h2>
+                </div>
+            </div>
+
+            <div class="profile-fields-grid">
+
+                <div class="profile-field">
+                    <label>Account Role</label>
+                    <div class="profile-readonly">{{ role }}</div>
+                </div>
+
+                <div class="profile-field">
+                    {{ profile_form.phone.label_tag }}
+                    {{ profile_form.phone }}
+                    {{ profile_form.phone.errors }}
+                </div>
+
+                <div class="profile-field profile-field-full">
+                    {{ profile_form.address.label_tag }}
+                    {{ profile_form.address }}
+                    {{ profile_form.address.errors }}
+                </div>
+
+                <div class="profile-field">
+                    <label>Date Joined</label>
+                    <div class="profile-readonly">
+                        {{ profile_user.date_joined|date:"d M Y" }}
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="profile-actions">
+
+                <button type="submit" class="profile-save" id="saveProfile">
+                    Save Profile Changes
+                    <span>→</span>
+                </button>
+
+                <a href="{% url 'home' %}" class="profile-back">
+                    Back to Dashboard
+                </a>
+
+            </div>
+
+        </form>
+
+    </section>
+
+</main>
+
+
+<footer class="footer">
+
+    <a class="brand" href="{% url 'home' %}">
+        <span class="brand-mark">T</span>
+        Track<span class="teal">Sure</span>
+    </a>
+
+    <p>Visibility for the moments that matter.</p>
+
+    <small>© 2026 TrackSure Logistics Demo</small>
+
+</footer>
+
+
+<!-- Cropper.js library -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const imageInput = document.getElementById("id_profile_image");
+    const preview = document.getElementById("profileImagePreview");
+    const placeholder = document.getElementById("profileImagePlaceholder");
+
+    const cropEditor = document.getElementById("cropEditor");
+    const cropImage = document.getElementById("cropImage");
+    const profileForm = document.getElementById("profileForm");
+
+    let cropper = null;
+    let submitting = false;
+
+    if (!imageInput || !cropImage || !profileForm) {
+        return;
+    }
+
+    // Update the circular profile preview.
+    function updateProfilePreview() {
+
+        if (!cropper || !preview) {
+            return;
+        }
+
+        const canvas = cropper.getCroppedCanvas({
+            width: 300,
+            height: 300,
+            imageSmoothingEnabled: true,
+            imageSmoothingQuality: "high"
+        });
+
+        if (!canvas) {
+            return;
+        }
+
+        preview.src = canvas.toDataURL("image/jpeg", 0.9);
+        preview.style.display = "block";
+
+        if (placeholder) {
+            placeholder.style.display = "none";
+        }
+    }
+
+
+    // Select an image and open the crop editor.
+    imageInput.addEventListener("change", function () {
+
+        const file = this.files[0];
+
+        if (!file) {
+            return;
+        }
+
+        if (!file.type.startsWith("image/")) {
+            alert("Please select a valid image file.");
+            this.value = "";
+            return;
+        }
+
+        if (file.size > 5 * 1024 * 1024) {
+            alert("Please select an image smaller than 5 MB.");
+            this.value = "";
+            return;
+        }
+
+        if (typeof Cropper === "undefined") {
+            alert(
+                "The image editor could not load. " +
+                "Please check your internet connection and try again."
+            );
+
+            this.value = "";
+            return;
+        }
+
+        // Destroy any previous cropper instance.
+        if (cropper) {
+            cropper.destroy();
+            cropper = null;
+        }
+
+        const imageURL = URL.createObjectURL(file);
+
+        cropImage.onload = function () {
+
+            cropEditor.hidden = false;
+
+            cropper = new Cropper(cropImage, {
+
+                // Fixed square crop.
+                aspectRatio: 1,
+                viewMode: 1,
+
+                // Direct image movement.
+                dragMode: "move",
+                movable: true,
+
+                // Mouse wheel zoom.
+                zoomable: true,
+                zoomOnWheel: true,
+                wheelZoomRatio: 0.1,
+
+                // Touchscreen pinch zoom.
+                zoomOnTouch: true,
+
+                // Keep the crop area fixed.
+                cropBoxMovable: false,
+                cropBoxResizable: false,
+
+                // No rotation controls.
+                rotatable: false,
+                scalable: false,
+
+                // Display settings.
+                autoCropArea: 0.85,
+                responsive: true,
+                restore: false,
+                guides: true,
+                center: true,
+                highlight: false,
+                background: false,
+                toggleDragModeOnDblclick: false,
+
+                ready: function () {
+                    updateProfilePreview();
+
+                    // Release the temporary image URL after Cropper loads it.
+                    URL.revokeObjectURL(imageURL);
+                },
+
+                crop: function () {
+                    updateProfilePreview();
+                }
+
+            });
+        };
+
+        cropImage.onerror = function () {
+            URL.revokeObjectURL(imageURL);
+            alert("Unable to open this image. Please select another file.");
+        };
+
+        cropImage.src = imageURL;
+    });
+
+
+    // Save the cropped image instead of the original selected image.
+    profileForm.addEventListener("submit", function (event) {
+
+        if (submitting || !cropper) {
+            return;
+        }
+
+        event.preventDefault();
+
+        const canvas = cropper.getCroppedCanvas({
+            width: 600,
+            height: 600,
+            imageSmoothingEnabled: true,
+            imageSmoothingQuality: "high"
+        });
+
+        if (!canvas) {
+            alert("Unable to crop this image. Please select another image.");
+            return;
+        }
+
+        canvas.toBlob(function (blob) {
+
+            if (!blob) {
+                alert("Unable to process the cropped image. Please try again.");
+                return;
+            }
+
+            const croppedFile = new File(
+                [blob],
+                "tracksure-profile.jpg",
+                { type: "image/jpeg" }
+            );
+
+            const transfer = new DataTransfer();
+            transfer.items.add(croppedFile);
+
+            imageInput.files = transfer.files;
+
+            submitting = true;
+            profileForm.submit();
+
+        }, "image/jpeg", 0.92);
+
+    });
+
+});
+</script>
+
+</body>
+</html>

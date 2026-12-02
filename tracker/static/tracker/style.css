@@ -1,0 +1,2235 @@
+/* ==========================================================
+   TRACKSURE - SHARED STYLESHEET
+   ==========================================================
+
+   Colour palette:
+   Light Gray : #BBBFBF
+   Mid Gray   : #878787
+   Teal       : #05AD98
+   White      : #FFFFFF
+
+   This stylesheet contains:
+   1. Global styles and colour variables
+   2. Header and navigation
+   3. Homepage hero section
+   4. Process strip and feature cards
+   5. Page headings and layouts
+   6. Shipment tracking and status badges
+   7. Tables and forms
+   8. Sidebar and footer
+   9. Responsive layouts
+   10. JavaScript interaction styles
+   11. Authentication pages
+
+   ========================================================== */
+
+
+/* ==========================================================
+   1. GLOBAL STYLES AND CSS VARIABLES
+   ========================================================== */
+
+:root {
+    --gray-light: #BBBFBF;
+    --gray-mid: #878787;
+    --teal: #05AD98;
+    --white: #FFFFFF;
+
+    --ink: #171b1b;
+    --muted: #6e7776;
+
+    --surface: #f5f7f6;
+    --line: #e3e8e6;
+    --dark: #202525;
+
+    --radius: 16px;
+    --shadow: 0 18px 50px #16242212;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    color: var(--ink);
+    background: var(--white);
+    font: 16px/1.6 Inter, "Segoe UI", Arial, sans-serif;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+
+/* ==========================================================
+   2. HEADER AND NAVIGATION
+   ========================================================== */
+
+.site-header {
+    min-height: 84px;
+    padding: 17px clamp(20px, 5.5vw, 84px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    border-bottom: 1px solid #eff1f0;
+    background: #fff;
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+    white-space: nowrap;
+}
+
+.brand-mark {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    margin-right: 7px;
+    border-radius: 10px 10px 10px 3px;
+    background: var(--teal);
+    color: white;
+    font-size: 1.05rem;
+}
+
+.teal {
+    color: var(--teal);
+}
+
+.site-header nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(14px, 2.3vw, 34px);
+    flex-wrap: wrap;
+}
+
+.site-header nav a {
+    color: #596260;
+    font-size: 0.84rem;
+    font-weight: 650;
+    transition: color 0.2s;
+}
+
+.site-header nav a:hover,
+.site-header nav a.active {
+    color: var(--teal);
+}
+
+.header-link {
+    padding: 10px 15px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    font-size: 0.82rem;
+    font-weight: 750;
+    white-space: nowrap;
+    transition: 0.2s;
+}
+
+.header-link:hover {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: white;
+}
+
+
+/* ==========================================================
+   3. HOMEPAGE HERO SECTION
+   ========================================================== */
+
+.hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(35px, 6vw, 85px);
+    align-items: center;
+    padding: 72px clamp(22px, 8vw, 125px);
+    background: linear-gradient(120deg, #fff 48%, #f6f8f7 48%);
+}
+
+.hero-copy {
+    max-width: 590px;
+}
+
+.eyebrow {
+    margin: 0 0 15px;
+    color: var(--gray-mid);
+    font-size: 0.68rem;
+    font-weight: 850;
+    letter-spacing: 1.6px;
+}
+
+.dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin: 0 8px 1px 0;
+    border-radius: 50%;
+    background: var(--teal);
+    box-shadow: 0 0 0 4px #05ad981c;
+}
+
+h1 {
+    margin: 0 0 20px;
+    font-size: clamp(2.8rem, 5.5vw, 5.15rem);
+    line-height: 1.02;
+    letter-spacing: -3.5px;
+    font-weight: 780;
+}
+
+h1 em {
+    color: var(--teal);
+    font-style: normal;
+}
+
+.lead {
+    max-width: 520px;
+    color: #68716f;
+    font-size: 0.98rem;
+    line-height: 1.85;
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 22px;
+    margin-top: 28px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    min-height: 47px;
+    padding: 12px 18px;
+    border: 0;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 0.82rem;
+    font-weight: 750;
+    transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 9px 20px #05ad9833;
+}
+
+.primary {
+    background: var(--teal);
+    color: white;
+}
+
+.primary:hover {
+    background: #049985;
+}
+
+.black {
+    background: var(--dark);
+    color: white;
+}
+
+.black:hover {
+    background: #090d0d;
+}
+
+.light {
+    background: white;
+    color: var(--ink);
+}
+
+.under-link {
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--teal);
+    font-size: 0.82rem;
+    font-weight: 750;
+}
+
+.checks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    padding: 0;
+    margin: 28px 0 0;
+    list-style: none;
+    color: #69716f;
+    font-size: 0.74rem;
+    font-weight: 650;
+}
+
+.hero-image {
+    position: relative;
+    margin: 0;
+    min-width: 0;
+}
+
+.hero-image > img {
+    width: 100%;
+    height: 435px;
+    object-fit: cover;
+    border-radius: 15px;
+    filter: saturate(0.78);
+}
+
+.hero-image figcaption {
+    position: absolute;
+    left: 17px;
+    bottom: 17px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 15px;
+    border-radius: 10px;
+    background: #fffffff5;
+    box-shadow: var(--shadow);
+}
+
+.hero-image figcaption > b {
+    display: grid;
+    place-items: center;
+    width: 35px;
+    height: 35px;
+    border-radius: 8px;
+    background: var(--teal);
+    color: white;
+    font-size: 1.2rem;
+}
+
+.hero-image figcaption strong,
+.hero-image figcaption small {
+    display: block;
+}
+
+.hero-image figcaption strong {
+    font-size: 0.78rem;
+}
+
+.hero-image figcaption small {
+    color: var(--muted);
+    font-size: 0.66rem;
+}
+
+.float-card {
+    position: absolute;
+    top: 28px;
+    right: -18px;
+    width: 190px;
+    padding: 17px;
+    border-radius: 11px;
+    background: white;
+    box-shadow: var(--shadow);
+}
+
+.float-card .eyebrow {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--teal);
+    font-size: 0.56rem;
+}
+
+.float-card strong {
+    display: block;
+    font-size: 0.8rem;
+}
+
+.float-card > small:last-child {
+    color: var(--muted);
+    font-size: 0.64rem;
+}
+
+.progress {
+    display: block;
+    height: 5px;
+    margin: 12px 0 8px;
+    border-radius: 8px;
+    background: #e8efed;
+    overflow: hidden;
+}
+
+.progress i {
+    display: block;
+    width: 66%;
+    height: 100%;
+    background: var(--teal);
+}
+
+
+/* ==========================================================
+   4. PROCESS STRIP
+   ========================================================== */
+
+.process-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    padding: 24px clamp(20px, 8vw, 125px);
+    background: var(--dark);
+    color: white;
+}
+
+.process-strip article {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 5px 18px;
+    border-right: 1px solid #444b49;
+}
+
+.process-strip article:first-child {
+    padding-left: 0;
+}
+
+.process-strip article:last-child {
+    border: 0;
+}
+
+.process-strip b {
+    color: var(--teal);
+    font-size: 1.25rem;
+}
+
+.process-strip span {
+    color: #d5dad8;
+    font-size: 0.75rem;
+}
+
+
+/* ==========================================================
+   5. GENERAL CONTENT SECTIONS AND FEATURE CARDS
+   ========================================================== */
+
+.section {
+    padding: 80px clamp(20px, 8vw, 125px);
+}
+
+.section-title {
+    max-width: 650px;
+    margin: 0 auto 35px;
+    text-align: center;
+}
+
+.section-title h2,
+.banner h2 {
+    margin: 0 0 12px;
+    font-size: clamp(1.8rem, 3vw, 2.65rem);
+    line-height: 1.16;
+    letter-spacing: -1.4px;
+}
+
+.section-title > p:last-child {
+    color: var(--muted);
+    font-size: 0.88rem;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.feature {
+    min-height: 260px;
+    padding: 26px;
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    background: white;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.feature:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow);
+}
+
+.feature > small {
+    color: var(--gray-mid);
+    font-size: 0.63rem;
+    font-weight: 850;
+    letter-spacing: 1px;
+}
+
+.feature-icon {
+    display: grid;
+    place-items: center;
+    width: 43px;
+    height: 43px;
+    margin: 19px 0 14px;
+    border-radius: 11px;
+    background: #e6f8f4;
+    color: var(--teal);
+    font-size: 1.6rem;
+}
+
+.feature h3 {
+    margin: 0 0 8px;
+    font-size: 1.1rem;
+}
+
+.feature p {
+    color: var(--muted);
+    font-size: 0.79rem;
+}
+
+.feature > a {
+    color: var(--teal);
+    font-size: 0.77rem;
+    font-weight: 750;
+}
+
+.feature.dark {
+    background: var(--dark);
+    border-color: var(--dark);
+    color: white;
+}
+
+.feature.dark > small,
+.feature.dark p {
+    color: #b5beba;
+}
+
+.feature.dark .feature-icon {
+    background: #263d39;
+}
+
+
+/* ==========================================================
+   6. PROMOTIONAL BANNER
+   ========================================================== */
+
+.banner {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    margin: 0 clamp(20px, 8vw, 125px) 80px;
+    overflow: hidden;
+    border-radius: 15px;
+    background: var(--teal);
+    color: white;
+}
+
+.banner figure {
+    margin: 0;
+    min-height: 285px;
+}
+
+.banner figure img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.banner article {
+    padding: clamp(26px, 4vw, 55px);
+}
+
+.banner .eyebrow {
+    color: #ffffffc4;
+}
+
+.banner h2 {
+    max-width: 500px;
+}
+
+.banner article > p:not(.eyebrow) {
+    max-width: 500px;
+    color: #ffffffdc;
+    font-size: 0.86rem;
+}
+
+.banner .btn {
+    margin-top: 8px;
+}
+
+
+/* ==========================================================
+   7. PAGE HEADINGS AND BREADCRUMB
+   ========================================================== */
+
+.page-hero {
+    padding: 60px clamp(20px, 8vw, 125px) 38px;
+    background: var(--surface);
+}
+
+.page-hero h1 {
+    margin-bottom: 13px;
+    font-size: clamp(2.7rem, 5vw, 4.5rem);
+}
+
+.page-hero > p:not(.eyebrow) {
+    max-width: 680px;
+    color: var(--muted);
+}
+
+.crumb {
+    display: flex;
+    gap: 11px;
+    margin-top: 20px;
+    color: #8b9491;
+    font-size: 0.73rem;
+}
+
+.crumb a {
+    color: var(--teal);
+    font-weight: 750;
+}
+
+
+/* ==========================================================
+   8. TWO-COLUMN PAGE LAYOUT
+   ========================================================== */
+
+.two-col {
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(245px, 0.8fr);
+    gap: 24px;
+    align-items: start;
+    padding: 45px clamp(20px, 8vw, 125px) 28px;
+}
+
+.panel {
+    padding: clamp(20px, 3vw, 33px);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: white;
+    box-shadow: var(--shadow);
+}
+
+.panel-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    padding-bottom: 21px;
+    border-bottom: 1px solid var(--line);
+}
+
+.panel-head .eyebrow {
+    margin-bottom: 5px;
+}
+
+.panel-head h2 {
+    margin: 0;
+    font-size: 1.3rem;
+    letter-spacing: -0.5px;
+}
+
+
+/* ==========================================================
+   9. SHIPMENT STATUS BADGES
+   ========================================================== */
+
+.pill {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 30px;
+    background-color: #eef1f0;
+    color: #596562;
+    font-size: 0.64rem;
+    font-weight: 800;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.panel-head .pill.registered {
+    background-color: #eef1f0;
+    color: #596562;
+}
+
+.panel-head .pill.picked-up {
+    background-color: #e5efff;
+    color: #2863a6;
+}
+
+.panel-head .pill.in-transit {
+    background-color: #dff5ef;
+    color: #087c65;
+}
+
+.panel-head .pill.delivered {
+    background-color: #e2f5df;
+    color: #287a35;
+}
+
+
+/* ==========================================================
+   10. SHIPMENT INFORMATION AND ROUTE
+   ========================================================== */
+
+.shipment strong {
+    font-size: 1.1rem;
+}
+
+.shipment span {
+    color: #8a9391;
+    font-size: 0.67rem;
+}
+
+.route {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 17px;
+    border-radius: 10px;
+    background: var(--surface);
+}
+
+.route article {
+    min-width: 0;
+}
+
+.route b,
+.route article span {
+    display: block;
+}
+
+.route b {
+    margin: 5px 0 2px;
+    font-size: 0.82rem;
+}
+
+.route article span {
+    color: var(--muted);
+    font-size: 0.68rem;
+}
+
+.route-arrow {
+    color: var(--teal);
+    letter-spacing: 2px;
+}
+
+
+/* ==========================================================
+   11. SHIPMENT TRACKING TIMELINE
+   ========================================================== */
+
+.timeline {
+    padding: 26px 0 0 4px;
+}
+
+.event {
+    position: relative;
+    display: grid;
+    grid-template-columns: 25px 1fr auto;
+    gap: 11px;
+    padding-bottom: 25px;
+}
+
+.event:not(:last-child)::before {
+    position: absolute;
+    top: 25px;
+    bottom: 0;
+    left: 12px;
+    width: 1px;
+    background: #dce5e2;
+    content: "";
+}
+
+.event > b {
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    background: #e0f7f1;
+    color: var(--teal);
+    font-size: 0.72rem;
+}
+
+.event.warn > b {
+    background: #fff2d9;
+    color: #a36d08;
+}
+
+.event.pending > b {
+    background: #f0f2f1;
+    color: #9ba3a0;
+}
+
+.event time {
+    color: #8a9391;
+    font-size: 0.64rem;
+    font-weight: 750;
+}
+
+.event h3 {
+    margin: 3px 0;
+    font-size: 0.86rem;
+}
+
+.event p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.72rem;
+}
+
+.event > small {
+    color: #0b9d88;
+    font-size: 0.62rem;
+    font-weight: 800;
+}
+
+.event.warn > small {
+    color: #a36d08;
+}
+
+
+/* ==========================================================
+   12. SIDEBAR AND INFORMATION CARDS
+   ========================================================== */
+
+.side-stack {
+    display: grid;
+    gap: 17px;
+}
+
+.side-card {
+    padding: 24px;
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    background: white;
+}
+
+.teal-card {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: white;
+}
+
+.teal-card .eyebrow {
+    color: #ffffffbf;
+}
+
+.big-icon {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    background: #ffffff30;
+    font-size: 1.5rem;
+}
+
+.side-card h3 {
+    margin: 0 0 9px;
+    font-size: 1.25rem;
+    line-height: 1.2;
+}
+
+.side-card p:not(.eyebrow) {
+    color: var(--muted);
+    font-size: 0.77rem;
+}
+
+.teal-card p:not(.eyebrow) {
+    color: #ffffffdc;
+}
+
+.side-card .btn {
+    width: 100%;
+    margin-top: 10px;
+    font-size: 0.73rem;
+}
+
+.check-list {
+    display: grid;
+    gap: 11px;
+    padding: 0;
+    margin: 14px 0 0;
+    list-style: none;
+    color: #596260;
+    font-size: 0.75rem;
+}
+
+.check-list li::before {
+    content: "✓";
+    margin-right: 9px;
+    color: var(--teal);
+    font-weight: 850;
+}
+
+
+/* ==========================================================
+   13. TABLES AND STATUS TAGS
+   ========================================================== */
+
+.compact {
+    padding-top: 45px;
+}
+
+.compact .section-title {
+    margin-bottom: 24px;
+}
+
+.table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 11px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.77rem;
+}
+
+caption {
+    padding: 12px 15px;
+    color: var(--muted);
+    text-align: left;
+    font-size: 0.7rem;
+}
+
+th {
+    padding: 13px 15px;
+    background: var(--dark);
+    color: white;
+    font-size: 0.68rem;
+}
+
+td {
+    padding: 14px 15px;
+    border-bottom: 1px solid var(--line);
+    color: #56605d;
+}
+
+tbody tr:last-child td {
+    border: 0;
+}
+
+tbody tr:hover {
+    background: #f5faf8;
+}
+
+.tag {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 20px;
+    font-size: 0.64rem;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.green {
+    background: #e4f7f1;
+    color: #07836f;
+}
+
+.gray {
+    background: #eef0ef;
+    color: #626b68;
+}
+
+.amber {
+    background: #fff2d9;
+    color: #9b6a0c;
+}
+
+.red {
+    background: #fce8e7;
+    color: #b34c45;
+}
+
+
+/* ==========================================================
+   14. FORM STYLING
+   ========================================================== */
+
+.form-panel form fieldset {
+    padding: 21px 0;
+    margin: 0;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+}
+
+fieldset legend {
+    width: 100%;
+    margin-bottom: 16px;
+    font-size: 0.93rem;
+    font-weight: 850;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+form label {
+    display: block;
+    margin-bottom: 14px;
+    color: #434c49;
+    font-size: 0.74rem;
+    font-weight: 700;
+}
+
+.form-grid label {
+    margin: 0;
+}
+
+.required {
+    color: #d65c53;
+}
+
+input,
+select,
+textarea {
+    display: block;
+    width: 100%;
+    margin-top: 7px;
+    padding: 11px 12px;
+    border: 1px solid #dde3e0;
+    border-radius: 8px;
+    outline: none;
+    background: #fbfcfb;
+    color: var(--ink);
+    font-size: 0.78rem;
+    transition: border 0.2s, box-shadow 0.2s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--teal);
+    box-shadow: 0 0 0 3px #05ad981f;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #a1a9a6;
+}
+
+textarea {
+    min-height: 115px;
+    resize: vertical;
+}
+
+.consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 16px 0 0;
+    color: #6b7471;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+.consent input {
+    width: 16px;
+    height: 16px;
+    flex: 0 0 16px;
+    margin: 2px 0 0;
+    accent-color: var(--teal);
+}
+
+.form-actions {
+    padding-top: 21px;
+}
+
+.form-actions p {
+    margin: 11px 0 0;
+    color: #8a9391;
+    font-size: 0.66rem;
+}
+
+
+/* ==========================================================
+   15. ADDITIONAL SIDEBAR COMPONENTS
+   ========================================================== */
+
+.dark-card {
+    background: var(--dark);
+    border-color: var(--dark);
+    color: white;
+}
+
+.dark-card .eyebrow {
+    color: var(--teal);
+}
+
+.dark-card h3 {
+    font-size: 1.5rem;
+}
+
+.number-list {
+    display: grid;
+    gap: 15px;
+    padding: 0;
+    margin: 21px 0 0;
+    list-style: none;
+}
+
+.number-list li {
+    display: flex;
+    gap: 12px;
+    color: #cfd5d2;
+    font-size: 0.75rem;
+}
+
+.number-list b {
+    color: var(--teal);
+    font-size: 0.68rem;
+}
+
+.aside-image {
+    margin: 0;
+    overflow: hidden;
+    border-radius: 12px;
+    background: var(--surface);
+}
+
+.aside-image img {
+    width: 100%;
+    height: 165px;
+    object-fit: cover;
+}
+
+.aside-image figcaption {
+    padding: 11px 14px;
+    color: var(--muted);
+    font-size: 0.7rem;
+}
+
+.help-note {
+    display: flex;
+    gap: 11px;
+    padding: 15px;
+    border-radius: 10px;
+    background: #eaf8f5;
+}
+
+.help-note > b {
+    display: grid;
+    place-items: center;
+    flex: 0 0 22px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--teal);
+    color: white;
+    font-size: 0.73rem;
+}
+
+.help-note p {
+    margin: 0;
+    color: #52605b;
+    font-size: 0.71rem;
+}
+
+.help-note a {
+    color: #008c79;
+    font-weight: 800;
+    text-decoration: underline;
+}
+
+
+/* ==========================================================
+   16. FOOTER
+   ========================================================== */
+
+.footer {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 18px;
+    padding: 25px clamp(20px, 5.5vw, 84px);
+    border-top: 1px solid var(--line);
+}
+
+.footer .brand {
+    font-size: 1.05rem;
+}
+
+.footer .brand-mark {
+    width: 29px;
+    height: 29px;
+    font-size: 0.9rem;
+}
+
+.footer p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.74rem;
+}
+
+.footer small {
+    color: #8c9592;
+    font-size: 0.65rem;
+    text-align: right;
+}
+
+
+/* ==========================================================
+   17. RESPONSIVE DESIGN - TABLETS AND SMALL LAPTOPS
+   ========================================================== */
+
+@media (max-width: 1000px) {
+    .site-header {
+        flex-wrap: wrap;
+    }
+
+    .site-header nav {
+        order: 3;
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    .hero {
+        padding-top: 52px;
+    }
+
+    .float-card {
+        right: -7px;
+    }
+
+    .process-strip {
+        padding-left: 24px;
+        padding-right: 24px;
+    }
+
+    .process-strip article {
+        padding: 5px 10px;
+    }
+
+    .two-col {
+        padding-left: 24px;
+        padding-right: 24px;
+    }
+}
+
+
+/* ==========================================================
+   18. RESPONSIVE DESIGN - MOBILE DEVICES
+   ========================================================== */
+
+@media (max-width: 720px) {
+    .site-header {
+        padding: 15px 18px;
+        gap: 13px;
+    }
+
+    .header-link {
+        margin-left: auto;
+        padding: 8px 10px;
+        font-size: 0.72rem;
+    }
+
+    .site-header nav {
+        gap: 15px;
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        padding-bottom: 3px;
+    }
+
+    .site-header nav a {
+        font-size: 0.74rem;
+        white-space: nowrap;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        padding: 45px 21px;
+        background: white;
+    }
+
+    h1 {
+        letter-spacing: -2px;
+    }
+
+    .hero-image > img {
+        height: 320px;
+    }
+
+    .float-card {
+        right: 8px;
+        top: 10px;
+    }
+
+    .process-strip {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px 0;
+    }
+
+    .process-strip article:nth-child(2) {
+        border: 0;
+    }
+
+    .process-strip article:nth-child(3) {
+        padding-left: 0;
+    }
+
+    .section {
+        padding: 55px 21px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .feature {
+        min-height: 0;
+    }
+
+    .banner {
+        grid-template-columns: 1fr;
+        margin: 0 21px 52px;
+    }
+
+    .banner figure {
+        min-height: 190px;
+        max-height: 220px;
+    }
+
+    .page-hero {
+        padding: 43px 21px 28px;
+    }
+
+    .two-col {
+        grid-template-columns: 1fr;
+        padding: 26px 17px;
+    }
+
+    .panel {
+        padding: 19px;
+    }
+
+    .route {
+        padding: 12px;
+    }
+
+    .route-arrow {
+        font-size: 0.8rem;
+    }
+
+    .event {
+        grid-template-columns: 25px 1fr;
+    }
+
+    .event > small {
+        grid-column: 2;
+        margin-top: -5px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        padding: 23px 21px;
+    }
+
+    .footer small {
+        text-align: left;
+    }
+}
+
+
+/* ==========================================================
+   19. RESPONSIVE DESIGN - VERY SMALL MOBILE DEVICES
+   ========================================================== */
+
+@media (max-width: 420px) {
+    .brand {
+        font-size: 1.15rem;
+    }
+
+    .header-link {
+        font-size: 0.68rem;
+    }
+
+    .actions {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .hero-image figcaption {
+        left: 9px;
+        bottom: 9px;
+        padding: 9px;
+    }
+
+    .float-card {
+        width: 155px;
+        padding: 11px;
+    }
+
+    .panel-head {
+        flex-direction: column;
+    }
+
+    .route {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .route-arrow {
+        height: 12px;
+        margin-left: 5px;
+        transform: rotate(90deg);
+        transform-origin: left;
+    }
+}
+
+
+/* ==========================================================
+   20. JAVASCRIPT INTERACTION STYLES
+   ========================================================== */
+
+.status-search {
+    margin: 18px 0;
+    padding: 17px;
+    border-radius: 10px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+}
+
+.status-search > small {
+    color: #8a9391;
+    font-size: 0.61rem;
+    font-weight: 850;
+    letter-spacing: 1px;
+}
+
+.search-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 7px;
+}
+
+.search-row input {
+    margin: 0;
+    flex: 1;
+}
+
+.search-row .btn {
+    min-height: 42px;
+}
+
+.js-message {
+    margin: 8px 0 0;
+    font-size: 0.7rem;
+    color: var(--muted);
+}
+
+.js-message.success {
+    color: #07836f;
+}
+
+.js-message.error {
+    color: #b34c45;
+}
+
+.timeline-toggle {
+    margin: 20px 0 0;
+    padding: 8px 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: white;
+    color: var(--teal);
+    font-size: 0.7rem;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.table-filter {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 12px 0 0;
+    font-size: 0.72rem;
+    font-weight: 750;
+}
+
+.table-filter select {
+    width: auto;
+    min-width: 170px;
+    margin: 0;
+}
+
+.char-count {
+    display: block;
+    margin-top: 5px;
+    color: #8a9391;
+    font-size: 0.65rem;
+}
+
+.field-hint {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: 0.68rem;
+}
+
+.form-result {
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 10px;
+    background: #eaf8f5;
+    color: #087c6c;
+    font-size: 0.75rem;
+    border: 1px solid #ccece5;
+}
+
+@media (max-width: 520px) {
+    .search-row {
+        flex-direction: column;
+    }
+
+    .search-row .btn {
+        width: 100%;
+    }
+
+    .table-filter {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .table-filter select {
+        width: 100%;
+    }
+}
+
+
+/* ==========================================================
+   21. AUTHENTICATION PAGES
+   ========================================================== */
+
+.auth-page {
+    min-height: 100vh;
+    background: linear-gradient(115deg, #fff 52%, #f3f7f5 52%);
+    display: flex;
+    flex-direction: column;
+}
+
+.auth-header {
+    min-height: 82px;
+    padding: 17px clamp(20px, 5.5vw, 84px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #eff1f0;
+    background: #fff;
+}
+
+.auth-header-note {
+    color: var(--gray-mid);
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+}
+
+.auth-layout {
+    width: min(1120px, calc(100% - 44px));
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr minmax(330px, 440px);
+    gap: clamp(35px, 8vw, 105px);
+    align-items: center;
+    padding: 58px 0;
+}
+
+.auth-intro {
+    max-width: 530px;
+}
+
+.auth-intro h1 {
+    font-size: clamp(2.8rem, 5.5vw, 4.8rem);
+}
+
+.auth-intro > p:not(.eyebrow) {
+    max-width: 440px;
+    color: #68716f;
+    line-height: 1.85;
+    font-size: 0.94rem;
+}
+
+.auth-points {
+    display: grid;
+    gap: 11px;
+    margin-top: 28px;
+    color: #596260;
+    font-size: 0.78rem;
+    font-weight: 650;
+}
+
+.auth-card {
+    padding: clamp(25px, 4vw, 39px);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 18px 50px #16242212;
+}
+
+.auth-card h2 {
+    margin: 0;
+    font-size: 1.75rem;
+    letter-spacing: -0.8px;
+}
+
+.auth-subtitle {
+    margin: 5px 0 25px;
+    color: var(--muted);
+    font-size: 0.82rem;
+}
+
+.auth-card form label {
+    display: block;
+    margin: 15px 0 6px;
+    color: #434c49;
+    font-size: 0.74rem;
+    font-weight: 750;
+}
+
+.auth-card form input {
+    margin: 0;
+    padding: 12px 13px;
+    background: #fbfcfb;
+}
+
+.auth-submit {
+    width: 100%;
+    margin-top: 23px;
+    justify-content: space-between;
+    padding: 13px 17px;
+}
+
+.auth-switch {
+    margin: 22px 0 0;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.76rem;
+}
+
+.auth-switch a {
+    color: var(--teal);
+    font-weight: 800;
+}
+
+.auth-error {
+    display: block;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #fce8e7;
+    color: #a53f39;
+    font-size: 0.73rem;
+}
+
+.auth-message {
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #e4f7f1;
+    color: #07836f;
+    font-size: 0.73rem;
+}
+
+.field-help {
+    display: block;
+    margin: 6px 0;
+    color: #87918d;
+    font-size: 0.64rem;
+    line-height: 1.5;
+}
+
+.field-help ul {
+    padding-left: 17px;
+    margin: 5px 0;
+}
+
+.auth-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 20px clamp(20px, 5.5vw, 84px);
+    border-top: 1px solid #e9eeeb;
+    color: #87918d;
+    font-size: 0.68rem;
+}
+
+.header-account {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.header-account form {
+    margin: 0;
+}
+
+.user-greeting {
+    color: #68716f;
+    font-size: 0.75rem;
+    font-weight: 650;
+}
+
+.logout-link {
+    background: #fff;
+    color: var(--ink);
+    cursor: pointer;
+}
+
+
+/* ==========================================================
+   22. AUTHENTICATION RESPONSIVE DESIGN
+   ========================================================== */
+
+@media (max-width: 760px) {
+    .auth-layout {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding: 38px 0;
+    }
+
+    .auth-intro h1 {
+        font-size: 3rem;
+    }
+
+    .auth-header-note {
+        display: none;
+    }
+
+    .auth-footer {
+        flex-direction: column;
+    }
+
+    .auth-page {
+        background: #f5f7f6;
+    }
+
+    .user-greeting {
+        display: none;
+    }
+}
+
+
+/* ==========================================================
+   23. TRACKSURE PROFILE PAGE
+   Standard TrackSure light theme
+   ========================================================== */
+
+.profile-page {
+    min-height: 100vh;
+    background: var(--white);
+    color: var(--ink);
+}
+
+.profile-container {
+    width: min(1000px, calc(100% - 40px));
+    margin: 45px auto 70px;
+}
+
+.profile-heading {
+    margin-bottom: 28px;
+}
+
+.profile-heading .eyebrow {
+    color: var(--teal);
+}
+
+.profile-heading h1 {
+    margin: 0 0 12px;
+    color: var(--ink);
+    font-size: clamp(2.3rem, 5vw, 3.6rem);
+    letter-spacing: -2px;
+}
+
+.profile-heading > p:last-child {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.profile-card {
+    padding: clamp(22px, 4vw, 38px);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: #fff;
+    box-shadow: var(--shadow);
+}
+
+.profile-picture-section {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    padding: 5px 0 12px;
+}
+
+.profile-avatar-wrapper {
+    flex: 0 0 125px;
+    width: 125px;
+    height: 125px;
+    padding: 4px;
+    border: 2px solid #d8eee9;
+    border-radius: 50%;
+    background: #f5f7f6;
+}
+
+.profile-avatar {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.profile-avatar-placeholder {
+    display: grid;
+    place-items: center;
+    background: var(--teal);
+    color: white;
+    font-size: 3rem;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.profile-picture-info {
+    min-width: 0;
+    flex: 1;
+}
+
+.profile-section-label {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--teal);
+    font-size: 0.65rem;
+    font-weight: 850;
+    letter-spacing: 1.5px;
+}
+
+.profile-picture-info h2,
+.profile-section-heading h2 {
+    margin: 0 0 8px;
+    color: var(--ink);
+    font-size: 1.3rem;
+    letter-spacing: -0.5px;
+}
+
+.profile-picture-info > p {
+    max-width: 490px;
+    margin: 0 0 16px;
+    color: var(--muted);
+    font-size: 0.8rem;
+}
+
+.profile-upload-control {
+    max-width: 100%;
+}
+
+.profile-upload-control input[type="file"] {
+    display: block;
+    width: 100%;
+    max-width: 390px;
+    margin: 0;
+    padding: 9px;
+    border: 1px solid #dde3e0;
+    border-radius: 8px;
+    background: #fbfcfb;
+    color: var(--ink);
+    font-size: 0.75rem;
+}
+
+.profile-upload-control input[type="file"]::file-selector-button {
+    margin-right: 12px;
+    padding: 9px 13px;
+    border: 0;
+    border-radius: 7px;
+    background: var(--teal);
+    color: #fff;
+    font-weight: 750;
+    cursor: pointer;
+}
+
+.profile-upload-control input[type="file"]::file-selector-button:hover {
+    background: #048d7c;
+}
+
+.profile-hint {
+    display: block;
+    margin-top: 9px;
+    color: var(--muted);
+    font-size: 0.66rem;
+}
+
+.profile-remove-control {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 13px;
+}
+
+.profile-remove-control input[type="checkbox"] {
+    flex: 0 0 16px;
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    accent-color: var(--teal);
+}
+
+.profile-remove-control label {
+    margin: 0;
+    color: #b34c45;
+    font-size: 0.73rem;
+    cursor: pointer;
+}
+
+.profile-divider {
+    height: 1px;
+    margin: 30px 0;
+    border: 0;
+    background: var(--line);
+}
+
+.profile-section-heading {
+    margin-bottom: 22px;
+}
+
+.profile-section-heading h2 {
+    font-size: 1.4rem;
+}
+
+.profile-fields-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 24px;
+}
+
+.profile-field {
+    min-width: 0;
+}
+
+.profile-field-full {
+    grid-column: 1 / -1;
+}
+
+.profile-page .profile-field label {
+    display: block;
+    margin-bottom: 8px;
+    color: #434c49;
+    font-size: 0.74rem;
+    font-weight: 700;
+}
+
+.profile-page .profile-field input,
+.profile-page .profile-field textarea,
+.profile-page .profile-field select {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 11px 12px;
+    border: 1px solid #dde3e0;
+    border-radius: 8px;
+    outline: none;
+    background: #fbfcfb;
+    color: var(--ink);
+    font-size: 0.78rem;
+    transition: border 0.2s, box-shadow 0.2s;
+}
+
+.profile-page .profile-field input:focus,
+.profile-page .profile-field textarea:focus,
+.profile-page .profile-field select:focus {
+    border-color: var(--teal);
+    box-shadow: 0 0 0 3px #05ad981f;
+}
+
+.profile-page .profile-field textarea {
+    min-height: 115px;
+    resize: vertical;
+}
+
+.profile-readonly {
+    min-height: 43px;
+    display: flex;
+    align-items: center;
+    padding: 11px 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface);
+    color: #68716f;
+    font-size: 0.78rem;
+}
+
+.profile-page .errorlist,
+.profile-errors {
+    margin: 7px 0 0;
+    padding-left: 18px;
+    color: #b34c45;
+    font-size: 0.72rem;
+}
+
+.profile-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 30px;
+}
+
+.profile-save {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    min-height: 47px;
+    padding: 12px 19px;
+    border: 0;
+    border-radius: 9px;
+    background: var(--teal);
+    color: white;
+    font-size: 0.82rem;
+    font-weight: 750;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.profile-save:hover {
+    background: #049985;
+    transform: translateY(-2px);
+}
+
+.profile-save span {
+    font-size: 1.1rem;
+}
+
+.profile-back {
+    color: var(--muted);
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+.profile-back:hover {
+    color: var(--teal);
+}
+
+.profile-message {
+    margin: 15px 0 22px;
+    padding: 13px 16px;
+    border: 1px solid #ccece5;
+    border-radius: 9px;
+    background: #eaf8f5;
+    color: #087c6c;
+    font-size: 0.8rem;
+}
+
+@media (max-width: 720px) {
+    .profile-container {
+        width: calc(100% - 32px);
+        margin: 35px auto 50px;
+    }
+
+    .profile-card {
+        padding: 23px 19px;
+    }
+
+    .profile-picture-section {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .profile-avatar-wrapper {
+        width: 115px;
+        height: 115px;
+        flex-basis: 115px;
+    }
+
+    .profile-fields-grid {
+        grid-template-columns: 1fr;
+        gap: 17px;
+    }
+
+    .profile-field-full {
+        grid-column: auto;
+    }
+
+    .profile-actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .profile-save {
+        width: 100%;
+    }
+
+    .profile-back {
+        text-align: center;
+    }
+}
+
+/* End of TrackSure profile page styles */
+
+
+/* ==========================================================
+   TRACKSURE - COMPACT PROFILE IMAGE CROPPER
+   ========================================================== */
+
+.profile-crop-editor {
+    width: 100%;
+    margin-top: 18px;
+}
+
+.profile-crop-stage {
+    width: 100%;
+    max-width: 420px;
+    height: 320px;
+    margin: 12px 0;
+    overflow: hidden;
+    position: relative;
+    border: 1px solid #dce5e3;
+    border-radius: 12px;
+    background: #f1f4f3;
+    touch-action: none;
+}
+
+.profile-crop-stage img {
+    display: block;
+    max-width: 100%;
+}
+
+.profile-crop-stage .cropper-container {
+    width: 100% !important;
+    height: 100% !important;
+    touch-action: none;
+}
+
+
+/* ==========================================================
+   PROFILE AVATAR - SIZE AND ALIGNMENT FIX
+   ========================================================== */
+
+.profile-avatar-wrapper {
+    flex: 0 0 112px !important;
+    width: 112px !important;
+    height: 112px !important;
+    min-width: 112px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    overflow: hidden !important;
+    border-radius: 50% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+}
+
+#profileImagePreview {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    object-fit: cover !important;
+    object-position: center !important;
+    border-radius: 50% !important;
+}
+
+/* Default initial placeholder.
+   Do not use !important on display:
+   JavaScript must be able to hide it with display:none. */
+#profileImagePlaceholder {
+    width: 100% !important;
+    height: 100% !important;
+    display: flex;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    border-radius: 50% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    line-height: 1 !important;
+    box-sizing: border-box !important;
+}
+
+/* Respect the HTML hidden attribute even if other
+   profile image rules specify a display value. */
+#profileImagePreview[hidden],
+#profileImagePlaceholder[hidden] {
+    display: none !important;
+}
+
+/* Crop instructions */
+.crop-instructions {
+    max-width: 420px;
+    margin: 8px 0 14px;
+    color: #777;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.profile-crop-controls {
+    display: none !important;
+}
+
+@media (max-width: 600px) {
+    .profile-crop-stage {
+        max-width: 100%;
+        height: 280px;
+    }
+}
+
+@media (max-width: 720px) {
+    .profile-avatar-wrapper {
+        flex-basis: 112px !important;
+        width: 112px !important;
+        height: 112px !important;
+    }
+}
+
+
+/* FIX: Navbar profile image */
+.header-account {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.header-profile-image {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    max-width: 38px;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+    flex-shrink: 0;
+}
+
+.header-profile-fallback {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+/* ==========================================================
+   END OF TRACKSURE SHARED STYLESHEET
+   ========================================================== */

@@ -1,0 +1,345 @@
+
+<!doctype html>
+{% load static %}
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Shipment status and exception investigation workflow">
+    <title>Shipment Status | TrackSure</title>
+    <link rel="stylesheet" href="{% static 'tracker/style.css' %}">
+</head>
+
+<body>
+
+<header class="site-header">
+
+    <a class="brand" href="{% url 'home' %}">
+        <span class="brand-mark">T</span>Track<span class="teal">Sure</span>
+    </a>
+
+    <nav aria-label="Main navigation">
+
+        <a href="{% url 'home' %}"
+           class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}">
+            Overview
+        </a>
+
+        <a href="{% url 'report' %}"
+           class="{% if request.resolver_match.url_name == 'report' %}active{% endif %}">
+            Shipment Status
+        </a>
+
+        <a href="{% url 'claim' %}"
+           class="{% if request.resolver_match.url_name == 'claim' %}active{% endif %}">
+            Report Missing Shipment
+        </a>
+
+        {% if request.user.userprofile.admin_level == "super_admin" or request.user.userprofile.admin_level == "regional_admin" or request.user.userprofile.admin_level == "hub_admin" %}
+
+            <a href="{% url 'shipment_list' %}"
+               class="{% if request.resolver_match.url_name == 'shipment_list' %}active{% endif %}">
+                View All Reports
+            </a>
+
+        {% else %}
+
+            <a href="{% url 'my_reports' %}"
+               class="{% if request.resolver_match.url_name == 'my_reports' %}active{% endif %}">
+                My Reported Shipments
+            </a>
+
+        {% endif %}
+
+        <a href="{% url 'profile' %}"
+           class="{% if request.resolver_match.url_name == 'profile' %}active{% endif %}">
+            My Profile
+        </a>
+
+        {% if request.user.userprofile.admin_level == "super_admin" %}
+
+            <a href="{% url 'user_list' %}"
+               class="{% if request.resolver_match.url_name == 'user_list' or request.resolver_match.url_name == 'user_detail' %}active{% endif %}">
+                User Management
+            </a>
+
+        {% endif %}
+
+    </nav>
+
+    <div class="header-account">
+
+        {% if request.user.userprofile.profile_image %}
+
+            <img
+                src="{{ request.user.userprofile.profile_image.url }}"
+                alt="{{ request.user.username }} profile photo"
+                class="header-profile-image"
+                style="width: 38px !important; height: 38px !important; min-width: 38px !important; max-width: 38px !important; object-fit: cover !important; border-radius: 50% !important; display: block !important; flex-shrink: 0 !important;"
+            >
+
+        {% else %}
+
+            <span class="header-profile-fallback">
+                {{ request.user.username|first|upper }}
+            </span>
+
+        {% endif %}
+
+        <span class="user-greeting">
+            Hi, {{ request.user.username }}
+        </span>
+
+        <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button class="header-link logout-link" type="submit">
+                Logout
+            </button>
+        </form>
+
+    </div>
+
+</header>
+
+<main>
+
+    <section class="page-hero">
+        <p class="eyebrow">
+            <span class="dot"></span> TRACKING &amp; INVESTIGATION
+        </p>
+
+        <h1>Shipment <em>status.</em></h1>
+
+        <p>
+            Review the latest known event and follow a structured trace process when tracking activity stops.
+        </p>
+
+        <nav class="crumb" aria-label="Breadcrumb">
+            <a href="{% url 'home' %}">Home</a>
+            <span>/</span>
+            Shipment Status
+        </nav>
+    </section>
+
+    <section class="two-col">
+
+        <article class="panel">
+
+            <header class="panel-head">
+                <section>
+                    <p class="eyebrow">LIVE TRACKING RECORD</p>
+                    <h2>Shipment overview</h2>
+                </section>
+
+                {% if shipment %}
+                    {% if shipment.current_status == "Registered" %}
+                        <span class="pill registered">Shipment Registered</span>
+                    {% elif shipment.current_status == "Picked Up" %}
+                        <span class="pill picked-up">Picked Up</span>
+                    {% elif shipment.current_status == "In Transit" %}
+                        <span class="pill in-transit">In Transit</span>
+                    {% elif shipment.current_status == "Delivered" %}
+                        <span class="pill delivered">Delivered</span>
+                    {% else %}
+                        <span class="pill">{{ shipment.current_status }}</span>
+                    {% endif %}
+                {% else %}
+                    <span class="pill">Search Required</span>
+                {% endif %}
+            </header>
+
+            <section class="status-search">
+                <small>SEARCH SHIPMENT</small>
+
+                <form method="GET" action="{% url 'report' %}" class="search-row">
+                    <input
+                        id="status-tracking"
+                        type="text"
+                        name="tracking_number"
+                        placeholder="Enter tracking number"
+                        value="{{ tracking_number }}"
+                        required
+                    >
+
+                    <button class="btn primary" type="submit">
+                        Check status
+                    </button>
+                </form>
+
+                {% if error %}
+                    <p class="js-message">{{ error }}</p>
+                {% endif %}
+            </section>
+
+            {% if shipment %}
+
+                <section class="shipment">
+                    <small>TRACKING NUMBER</small>
+                    <strong>{{ shipment.tracking_number }}</strong>
+                    <span>{{ shipment.current_status }}</span>
+                </section>
+
+                <section class="route">
+                    <article>
+                        <small>ORIGIN</small>
+                        <b>{{ shipment.origin }}</b>
+                    </article>
+
+                    <span class="route-arrow">········→</span>
+
+                    <article>
+                        <small>DESTINATION</small>
+                        <b>{{ shipment.destination }}</b>
+                    </article>
+                </section>
+
+                <section class="shipment">
+                    <small>CARRIER</small>
+                    <strong>{{ shipment.carrier }}</strong>
+
+                    <small>LAST KNOWN LOCATION</small>
+                    <strong>{{ shipment.last_location|default:"Not available" }}</strong>
+
+                    <small>LAST SCAN DATE</small>
+                    <strong>
+                        {{ shipment.last_scan_date|date:"d M Y"|default:"Not available" }}
+                    </strong>
+                </section>
+
+                <h2>Tracking timeline</h2>
+
+                <section class="timeline" id="shipment-timeline">
+
+                    {% for event in tracking_events %}
+                        <article class="event done">
+                            <b>✓</b>
+
+                            <section>
+                                <time>{{ event.event_date|date:"d M Y · h:i A" }}</time>
+                                <h3>{{ event.status }}</h3>
+                                <p>{{ event.description }}</p>
+                                <small>{{ event.location }}</small>
+                            </section>
+                        </article>
+                    {% empty %}
+                        <p>No detailed tracking events have been recorded yet.</p>
+                    {% endfor %}
+
+                </section>
+
+            {% endif %}
+
+        </article>
+
+        <aside class="side-stack">
+
+            <article class="side-card teal-card">
+                <span class="big-icon">⌁</span>
+                <p class="eyebrow">RECOMMENDED ACTION</p>
+                <h3>Open a trace request</h3>
+
+                <p>
+                    Ask the carrier to confirm the parcel's location and verify the transfer manifest from the last scanned facility.
+                </p>
+
+                <a class="btn black" href="{% url 'claim' %}">
+                    Report this shipment →
+                </a>
+            </article>
+
+            <article class="side-card">
+                <p class="eyebrow">CHECK BEFORE ESCALATING</p>
+
+                <ul class="check-list">
+                    <li>Confirm the tracking number</li>
+                    <li>Check the promised delivery window</li>
+                    <li>Review the latest carrier scan</li>
+                    <li>Verify the recipient's address</li>
+                </ul>
+            </article>
+
+        </aside>
+
+    </section>
+
+    <section class="section compact">
+
+        <header class="section-title">
+            <p class="eyebrow">EXCEPTION REFERENCE</p>
+            <h2>Common shipment status meanings</h2>
+            <p>Status labels vary by carrier. Use these as general guidance.</p>
+        </header>
+
+        <section class="table-wrap">
+
+            <table>
+                <caption>Typical tracking events and recommended follow-up</caption>
+
+                <thead>
+                    <tr>
+                        <th>Status</th>
+                        <th>What it means</th>
+                        <th>Suggested next step</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr class="status-row" data-status="in transit">
+                        <td><span class="tag green">In transit</span></td>
+                        <td>Parcel is moving between facilities.</td>
+                        <td>Monitor the next scan.</td>
+                    </tr>
+
+                    <tr class="status-row" data-status="label created">
+                        <td><span class="tag gray">Label created</span></td>
+                        <td>Shipping information exists; pickup may not be confirmed.</td>
+                        <td>Verify handover with the sender.</td>
+                    </tr>
+
+                    <tr class="status-row" data-status="delayed">
+                        <td><span class="tag amber">Delayed</span></td>
+                        <td>Movement or delivery is behind schedule.</td>
+                        <td>Check carrier advisories and revised ETA.</td>
+                    </tr>
+
+                    <tr class="status-row" data-status="no recent scan">
+                        <td><span class="tag red">No recent scan</span></td>
+                        <td>Tracking activity has stopped longer than expected.</td>
+                        <td>Request a trace and check the last facility.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <section class="table-filter">
+                <label for="status-filter">Filter status meanings:</label>
+
+                <select id="status-filter">
+                    <option value="all">All statuses</option>
+                    <option value="in transit">In transit</option>
+                    <option value="label created">Label created</option>
+                    <option value="delayed">Delayed</option>
+                    <option value="no recent scan">No recent scan</option>
+                </select>
+            </section>
+
+        </section>
+
+    </section>
+
+</main>
+
+<footer class="footer">
+    <a class="brand" href="{% url 'home' %}">
+        <span class="brand-mark">T</span>Track<span class="teal">Sure</span>
+    </a>
+
+    <p>Visibility for the moments that matter.</p>
+
+    <small>© 2026 TrackSure Logistics Demo </small>
+</footer>
+
+<script src="{% static 'tracker/script.js' %}"></script>
+
+</body>
+</html>

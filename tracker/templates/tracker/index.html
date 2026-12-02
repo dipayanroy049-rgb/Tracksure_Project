@@ -1,0 +1,342 @@
+
+<!doctype html>
+{% load static %}
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="TrackSure missing shipment and logistics support">
+
+    <title>TrackSure | Shipment Recovery</title>
+
+    <link rel="stylesheet" href="{% static 'tracker/style.css' %}">
+
+    <!-- Profile Photo Styling -->
+    <style>
+        .header-account {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header-profile-image,
+        .header-profile-fallback {
+            width: 44px;
+            height: 44px;
+            min-width: 44px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #05AD98;
+        }
+
+        .header-profile-fallback {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #05AD98;
+            color: white;
+            font-weight: 700;
+            font-size: 19px;
+        }
+
+        .user-greeting {
+            white-space: nowrap;
+        }
+
+        @media (max-width: 600px) {
+            .header-profile-image,
+            .header-profile-fallback {
+                width: 36px;
+                height: 36px;
+                min-width: 36px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="site-header">
+
+    <a class="brand" href="{% url 'home' %}">
+        <span class="brand-mark">T</span>Track<span class="teal">Sure</span>
+    </a>
+
+    <nav aria-label="Main navigation">
+
+        <a href="{% url 'home' %}"
+           class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}">
+            Overview
+        </a>
+
+        <a href="{% url 'report' %}"
+           class="{% if request.resolver_match.url_name == 'report' %}active{% endif %}">
+            Shipment Status
+        </a>
+
+        <a href="{% url 'claim' %}"
+           class="{% if request.resolver_match.url_name == 'claim' %}active{% endif %}">
+            Report Missing Shipment
+        </a>
+
+        {% if role == "Admin" or role == "Staff" %}
+
+            <a href="{% url 'shipment_list' %}"
+               class="{% if request.resolver_match.url_name == 'shipment_list' %}active{% endif %}">
+                View All Reports
+            </a>
+
+        {% else %}
+
+            <a href="{% url 'my_reports' %}"
+               class="{% if request.resolver_match.url_name == 'my_reports' %}active{% endif %}">
+                My Reported Shipments
+            </a>
+
+        {% endif %}
+
+        <a href="{% url 'profile' %}"
+           class="{% if request.resolver_match.url_name == 'profile' %}active{% endif %}">
+            My Profile
+        </a>
+
+        {% if role == "Admin" %}
+
+            <a href="{% url 'user_list' %}"
+               class="{% if request.resolver_match.url_name == 'user_list' or request.resolver_match.url_name == 'user_detail' %}active{% endif %}">
+                User Management
+            </a>
+
+        {% endif %}
+
+    </nav>
+
+    <div class="header-account">
+
+        {% if request.user.userprofile.profile_image %}
+            <img
+                src="{{ request.user.userprofile.profile_image.url }}"
+                alt="{{ request.user.username }} profile photo"
+                class="header-profile-image"
+            >
+        {% else %}
+            <span class="header-profile-fallback">
+                {{ request.user.username|first|upper }}
+            </span>
+        {% endif %}
+
+        <span class="user-greeting">
+            Hi, {{ request.user.username }}
+        </span>
+
+        <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button class="header-link logout-link" type="submit">
+                Logout
+            </button>
+        </form>
+
+    </div>
+
+</header>
+
+<main>
+
+    <section style="max-width:1100px;margin:22px auto;padding:16px 20px;background:#eef7f6;border-left:4px solid #168b83;border-radius:8px;color:#183b3a;">
+
+        <strong>Session &amp; Cookie Information</strong>
+
+        <p style="margin:8px 0 4px;">
+            You have visited the home page {{ visit_count }} time{{ visit_count|pluralize }} in this session.
+        </p>
+
+        {% if previous_visit %}
+            <p style="margin:4px 0;">
+                Your previous visit was: {{ previous_visit }}
+            </p>
+        {% else %}
+            <p style="margin:4px 0;">
+                This is your first recorded visit on this browser, or the visit cookie is not available.
+            </p>
+        {% endif %}
+
+    </section>
+
+    <section class="hero">
+
+        <article class="hero-copy">
+
+            <p class="eyebrow">
+                <span class="dot"></span> SUPPLY CHAIN VISIBILITY &amp; RECOVERY
+            </p>
+
+            <h1>
+                Every shipment<br>has a <em>way forward.</em>
+            </h1>
+
+            <p class="lead">
+                A missing package can disrupt an entire operation. TrackSure helps logistics teams identify shipment gaps, document exceptions, and move toward a clear resolution.
+            </p>
+
+            <section class="actions">
+                <a class="btn primary" href="{% url 'report' %}">
+                    Check shipment status →
+                </a>
+
+                <a class="under-link" href="{% url 'claim' %}">
+                    Report a missing shipment
+                </a>
+            </section>
+
+            <ul class="checks">
+                <li>✓ Exception-focused tracking</li>
+                <li>✓ Clear escalation steps</li>
+            </ul>
+
+        </article>
+
+        <figure class="hero-image">
+
+            <img
+                src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1200&q=85"
+                alt="Cargo packages in a logistics warehouse"
+            >
+
+            <figcaption>
+                <b>↗</b>
+
+                <span>
+                    <strong>Shipment recovery, simplified</strong>
+                    <small>From exception to next action</small>
+                </span>
+            </figcaption>
+
+            <aside class="float-card">
+                <small class="eyebrow">LIVE WORKFLOW</small>
+                <strong>Exception detected</strong>
+                <span class="progress"><i></i></span>
+                <small>Review · Locate · Resolve</small>
+            </aside>
+
+        </figure>
+
+    </section>
+
+    <section class="process-strip" aria-label="Recovery workflow">
+
+        <article>
+            <b>01</b>
+            <span>Identify last scan</span>
+        </article>
+
+        <article>
+            <b>02</b>
+            <span>Verify route &amp; handoff</span>
+        </article>
+
+        <article>
+            <b>03</b>
+            <span>Coordinate recovery</span>
+        </article>
+
+        <article>
+            <b>04</b>
+            <span>Close the exception</span>
+        </article>
+
+    </section>
+
+    <section class="section">
+
+        <header class="section-title">
+            <p class="eyebrow">HOW WE HELP</p>
+            <h2>Bring clarity to a shipment exception.</h2>
+            <p>
+                Use a consistent process to understand where a shipment may have gone off track.
+            </p>
+        </header>
+
+        <section class="cards">
+
+            <article class="feature">
+                <small>01 / TRACE</small>
+                <span class="feature-icon">⌕</span>
+                <h3>Trace the shipment</h3>
+
+                <p>
+                    Review tracking events, timestamps, and the last confirmed location before opening an investigation.
+                </p>
+
+                <a href="{% url 'report' %}">View status workflow →</a>
+            </article>
+
+            <article class="feature dark">
+                <small>02 / INVESTIGATE</small>
+                <span class="feature-icon">◎</span>
+                <h3>Investigate the gap</h3>
+
+                <p>
+                    Capture missing scans, handoff details, and contact attempts in one organized report.
+                </p>
+
+                <a href="{% url 'claim' %}">Start a report →</a>
+            </article>
+
+            <article class="feature">
+                <small>03 / RESOLVE</small>
+                <span class="feature-icon">↗</span>
+                <h3>Coordinate next steps</h3>
+
+                <p>
+                    Escalate to the relevant carrier or warehouse team and keep stakeholders informed.
+                </p>
+
+                <a href="{% url 'claim' %}">See resolution steps →</a>
+            </article>
+
+        </section>
+
+    </section>
+
+    <section class="banner">
+
+        <figure>
+            <img
+                src="https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?auto=format&fit=crop&w=900&q=80"
+                alt="Logistics worker handling a parcel"
+            >
+        </figure>
+
+        <article>
+            <p class="eyebrow">MISSING SHIPMENT PLAYBOOK</p>
+
+            <h2>Don't let one missed scan stop the whole chain.</h2>
+
+            <p>
+                Start with the shipment ID, confirm the last known event, and raise a trace request when the delivery window has passed.
+            </p>
+
+            <a class="btn light" href="{% url 'report' %}">
+                Explore the process →
+            </a>
+        </article>
+
+    </section>
+
+</main>
+
+<footer class="footer">
+
+    <a class="brand" href="{% url 'home' %}">
+        <span class="brand-mark">T</span>Track<span class="teal">Sure</span>
+    </a>
+
+    <p>Visibility for the moments that matter.</p>
+
+    <small>© 2026 TrackSure Logistics Demo </small>
+
+</footer>
+
+</body>
+</html>
